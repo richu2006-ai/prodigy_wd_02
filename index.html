@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A professional, modern, responsive glassmorphism Stopwatch Web Application built with vanilla HTML, CSS, and JavaScript.">
+  <title>Stopwatch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+  <!-- Background decorative glowing blobs for glassmorphism layout -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <main class="app-container">
+    <!-- Header with Title and Theme Toggle -->
+    <header class="app-header">
+      <div class="title-container">
+        <h1>STOPWATCH</h1>
+        <span class="subtitle">Precision Timer</span>
+      </div>
+      <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme" title="Toggle Light/Dark Mode">
+        <!-- Sun Icon (shown in dark theme) -->
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <!-- Moon Icon (shown in light theme) -->
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Stopwatch Face -->
+    <section class="stopwatch-card">
+      <div class="timer-display-wrapper">
+        <div class="timer-display" id="timer-display" aria-live="polite">
+          <span class="time-part hours" id="hours">00</span>
+          <span class="divider">:</span>
+          <span class="time-part minutes" id="minutes">00</span>
+          <span class="divider">:</span>
+          <span class="time-part seconds" id="seconds">00</span>
+          <span class="divider-ms">.</span>
+          <span class="time-part milliseconds" id="milliseconds">000</span>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls-wrapper">
+        <!-- Lap Button -->
+        <button id="lap-btn" class="control-btn secondary" disabled>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+            <line x1="4" y1="22" x2="4" y2="15"></line>
+          </svg>
+          <span>Lap</span>
+        </button>
+
+        <!-- Start/Pause Button -->
+        <button id="start-btn" class="control-btn primary">
+          <!-- Play Icon -->
+          <svg class="play-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="6 3 20 12 6 21 6 3"></polygon>
+          </svg>
+          <!-- Pause Icon (hidden by default) -->
+          <svg class="pause-icon hidden" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+          </svg>
+          <span id="start-btn-text">Start</span>
+        </button>
+
+        <!-- Reset Button -->
+        <button id="reset-btn" class="control-btn danger" disabled>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+          </svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Laps Section -->
+    <section class="laps-card">
+      <div class="laps-header">
+        <h2>Laps</h2>
+        <span class="lap-counter" id="lap-counter">0 Laps</span>
+      </div>
+      <div class="laps-list-container" id="laps-container">
+        <!-- Empty State -->
+        <div class="empty-laps" id="empty-laps">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <p>No laps recorded yet. Start the stopwatch and record your laps!</p>
+        </div>
+        <!-- Laps List -->
+        <ul class="laps-list" id="laps-list"></ul>
+      </div>
+    </section>
+
+    <!-- Keyboard Shortcut Help Footer -->
+    <footer class="app-footer">
+      <div class="shortcuts-help">
+        <span class="shortcut"><kbd>Space</kbd> Start / Pause</span>
+        <span class="shortcut"><kbd>L</kbd> Lap</span>
+        <span class="shortcut"><kbd>R</kbd> Reset</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
